@@ -332,6 +332,24 @@
   @keyframes impPop { from { transform: scale(.2) rotate(-20deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
   @keyframes impGlow { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
   @keyframes confFall { to { transform: translateY(115vh) rotate(540deg); } }
+  #vipInfo { white-space: pre-line; }
+  /* VIP: g'ildirak, karta, tuxum */
+  .vw-wrap { position: relative; width: 260px; height: 270px; margin: 6px auto; }
+  .vw-ptr { position: absolute; top: -4px; left: 50%; transform: translateX(-50%); font-size: 30px; color: #ffd35a; z-index: 3; text-shadow: 0 2px 4px #000; }
+  .vw { position: absolute; left: 0; right: 0; bottom: 0; height: 260px; border-radius: 50%; border: 6px solid var(--gold); box-shadow: 0 0 22px rgba(255,200,60,.35), inset 0 0 18px rgba(0,0,0,.5); }
+  .vw::after { content: "🪙"; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 30px; }
+  .vw-l { position: absolute; left: 50%; top: 50%; width: 54px; margin: -13px 0 0 -27px; text-align: center; font-weight: 800; font-size: 18px; color: #ffe28a; }
+  .vc-row { display: flex; gap: 10px; justify-content: center; margin: 14px 0 8px; }
+  .vc { flex: 1; max-width: 110px; aspect-ratio: 3/4; border-radius: 16px; border: 3px solid var(--gold); background: linear-gradient(160deg,#5a3f0e,#2a1d08); font-size: 40px; font-weight: 800; color: #ffe28a; cursor: pointer; transition: transform .25s; }
+  .vc:active { transform: scale(.95); }
+  .vc.on { background: linear-gradient(160deg,#ffe28a,#f5b82e); color: #3a2506; transform: scale(1.08); }
+  .vc.dim { opacity: .55; }
+  .eg { font-size: 120px; text-align: center; margin: 14px 0 4px; cursor: pointer; user-select: none; line-height: 1.1; }
+  .eg.shake { animation: egShake .45s; }
+  .eg.c1 { filter: drop-shadow(0 0 6px #ffd35a); } .eg.c2 { filter: drop-shadow(0 0 14px #ff8a1c) saturate(1.4); }
+  .eg.hatch { animation: impPop .6s both; filter: drop-shadow(0 0 22px #ffd35a); }
+  .eg-odds { font-size: 12px; text-align: center; color: var(--muted, #b9a77a); margin-top: 8px; line-height: 1.5; }
+  @keyframes egShake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-14deg) scale(1.05); } 45% { transform: rotate(12deg) scale(1.08); } 70% { transform: rotate(-8deg); } }
 </style>
 </head>
 <body>
@@ -366,7 +384,6 @@
     <div id="gamesList">
       <h2 data-i18n="g_title"></h2>
       <div class="muted" style="margin-bottom:10px" data-i18n="g_sub"></div>
-      <div class="mem-lv" id="gmTabs"><button class="chip on" data-gm="n" data-i18n="g_tab_n"></button><button class="chip" data-gm="v" data-i18n="g_tab_v"></button></div>
       <div id="gmNormal">
       <div class="card">
         <div class="ico">🎡</div>
@@ -581,7 +598,7 @@
       <div class="info"><div class="name" data-i18n="set_reset"></div><div class="desc" data-i18n="set_reset_d"></div></div>
       <button class="btn danger" id="resetBtn" data-i18n="set_reset_btn"></button>
     </div>
-    <div class="muted" style="text-align:center;margin-top:6px" id="verTxt">Don Coin • v18 (10.11)</div>
+    <div class="muted" style="text-align:center;margin-top:6px" id="verTxt">Don Coin • v20 (16.11)</div>
   </section>
 
   <nav>
@@ -721,7 +738,7 @@
       sho_hud: "⏱ {s}s • Ball: {p}", sho_res: "Ball: {p}", sl_res: "Natija: {r}",
       vip_tk: "🎫 Oltin chipta", vip_tk_d: "VIP o'yinlarda tushadi, sotilmaydi. Faqat chipta bilan o'ynaladigan o'yinlar uchun.", vip_tk_n: "Chipta kafolati: {a}/{c} • Parcha kafolati: {b}/{d}", vip_tk_h: "🎫 Chipta o'yinlari",
       vg_boss: "Boss jangi", vg_boss_d: "20 soniya: bossni tez-tez bosing va 💥 zaif nuqtalarga zarba bering! Zarar qancha ko'p bo'lsa, yutuq shuncha katta.",
-      vg_xz: "Oltin xazina", vg_xz_d: "12 ta sandiqdan 3 tasini oching: katta tanga, ko'p parcha va kam hollarda Legend skin! Chiqsangiz ham sandiqlar saqlanadi.",
+      vg_wheel: "Oltin g'ildirak", vg_wheel_d: "G'ildirakni aylantiring: tanga, 🧩 parcha, 🚀 turbo yoki 🎫 chipta. Eng katta yutuq ×40!", vg_card: "Omad kartasi", vg_card_d: "3 ta yopiq kartadan bittasini tanlang: ichida tanga, 🧩 parcha yoki 🎫 chipta. Eng katta yutuq ×12!", vg_egg: "Tuxum", vg_egg_d: "Tuxumni 3 marta bosib oching: ichidan ramka, nishon, skin yoki tanga chiqadi. Ehtimollar pastda.", vg_egg2: "Oltin tuxum", vg_egg2_d: "Nodir sovg'alar: Legend va Mifik skinlar, premium skin, olov va kamalak ramkalar. Ehtimollar pastda.", vw_res: "Tushdi: {r}", vc_pick: "Kartani tanlang 👆", eg_tap: "Tuxumni bosing: yana {n} marta", eg_res: "Tuxumdan chiqdi: {r}", eg_dup: "«{r}» sizda bor edi, tangaga almashtirildi", eg_odds: "Ehtimollar", eg_dec: "Ramka/nishon", eg_epic: "Epic skin", eg_leg: "Legend skin", eg_myth: "Mifik skin", eg_prem: "Premium skin", eg_coin: "Tanga/parcha", vg_xz: "Oltin xazina", vg_xz_d: "12 ta sandiqdan 3 tasini oching: katta tanga, ko'p parcha va kam hollarda Legend skin! Chiqsangiz ham sandiqlar saqlanadi.",
       vip_start_t: "▶ Boshlash ({c} 🎫)", vip_again_t: "🔁 Yana ({c} 🎫)", cf_tk: "“{name}” uchun {p} 🎫 sarflaysizmi?", vip_notk: "Chipta yetmaydi 🎫",
       vip_pity: "🧩 Kafolat: +1 parcha!", vip_tkdrop: "🎫 Oltin chipta tushdi!", bs_hud: "⏱ {s}s • Zarar: {d}", bs_res: "Zarar: {d}", xz_pick: "Sandiq tanlang: yana {n} ta", xz_done: "Tugadi! Qolgan sandiqlarda nima bor edi 👀", xz_skin: "Legend skin",
       g_mem: "Xotira", mem_list_free: "Bugun 1 marta bepul • keyin {c} 💎", mem_list_paid: "Bugungi bepul o'yin ishlatildi • {c} 💎",
@@ -774,7 +791,7 @@
       tu2_t: "Kuchayib boring", tu2_d: "Yaxshilash bo'limida tap kuchi, energiya va soatlik daromadni oshiring. Soatlik daromad siz o'ynamasangiz ham yig'ilib boradi.",
       tu3_t: "Darajalar", tu3_d: "Jami yig'ilgan tangaga qarab daraja ko'tariladi: Yangi boshlovchidan Imperatorgacha. Har yangi darajada 💎 sovg'a, Don darajasidan boshlab esa maxsus skinlar ochiladi.",
       tu4_t: "Skinlar", tu4_d: "Har skin o'z qobiliyatiga ega: kritik zarba, daromad, mini-o'yinlarda bonus. Do'konda ramka va ism oldidagi nishonlarni ham olishingiz mumkin.",
-      tu5_t: "O'yinlar", tu5_d: "Kunlik g'ildirak va mini-o'yinlar tanga, energiya va 💎 beradi. 👑 VIP zalda 💎 bilan premium o'yinlar o'ynaladi, yutuqlar katta bo'ladi.",
+      tu5_t: "O'yinlar", tu5_d: "Kunlik g'ildirak va mini-o'yinlar tanga, energiya va 💎 beradi.",
       tu6_t: "Olmos va do'stlar", tu6_d: "💎 ni o'yinlardan, darajalardan va do'stlardan olasiz. Yaxshilash → Almashuv bo'limida ⭐ Stars bilan sotib olish va tanga bilan almashtirish mumkin. Vazifalarda promo-kod kiriting, do'st taklif qilib mukofot oling!",
       imp_t: "Siz — Imperator!", imp_d: "Tabriklaymiz! Siz Don Coin'ning eng yuqori darajasiga chiqdingiz. Bu yutuqqa juda kam odam erishadi.", imp_gifts: "Sizga sovg'alar", imp_skin: "🌌 Imperator skini ochildi", imp_btn: "Ajoyib! 🎉",
     },
@@ -829,7 +846,7 @@
       sho_hud: "⏱ {s}с • Очки: {p}", sho_res: "Очки: {p}", sl_res: "Результат: {r}",
       vip_tk: "🎫 Золотой билет", vip_tk_d: "Выпадает в VIP-играх, не продаётся. Нужен для игр, в которые играют только по билетам.", vip_tk_n: "Гарантия билета: {a}/{c} • Гарантия осколка: {b}/{d}", vip_tk_h: "🎫 Игры за билеты",
       vg_boss: "Бой с боссом", vg_boss_d: "20 секунд: часто жмите на босса и бейте по слабым местам 💥! Чем больше урон, тем больше награда.",
-      vg_xz: "Золотое сокровище", vg_xz_d: "Откройте 3 из 12 сундуков: большие монеты, много осколков и редко Legend-скин! Если выйдете, сундуки сохранятся.",
+      vg_wheel: "Золотое колесо", vg_wheel_d: "Крутите колесо: монеты, 🧩 осколок, 🚀 турбо или 🎫 билет. Максимум ×40!", vg_card: "Карта удачи", vg_card_d: "Выберите одну из 3 закрытых карт: монеты, 🧩 осколок или 🎫 билет. Максимум ×12!", vg_egg: "Яйцо", vg_egg_d: "Разбейте яйцо 3 нажатиями: рамка, значок, скин или монеты. Шансы указаны ниже.", vg_egg2: "Золотое яйцо", vg_egg2_d: "Редкие призы: Legend и Mythic скины, премиум-скин, рамки «Огонь» и «Радуга». Шансы ниже.", vw_res: "Выпало: {r}", vc_pick: "Выберите карту 👆", eg_tap: "Нажмите на яйцо: ещё {n}", eg_res: "Из яйца выпало: {r}", eg_dup: "«{r}» у вас уже есть, заменено монетами", eg_odds: "Шансы", eg_dec: "Рамка/значок", eg_epic: "Epic скин", eg_leg: "Legend скин", eg_myth: "Mythic скин", eg_prem: "Премиум скин", eg_coin: "Монеты/осколки", vg_xz: "Золотое сокровище", vg_xz_d: "Откройте 3 из 12 сундуков: большие монеты, много осколков и редко Legend-скин! Если выйдете, сундуки сохранятся.",
       vip_start_t: "▶ Начать ({c} 🎫)", vip_again_t: "🔁 Ещё раз ({c} 🎫)", cf_tk: "Потратить {p} 🎫 на «{name}»?", vip_notk: "Не хватает билетов 🎫",
       vip_pity: "🧩 Гарантия: +1 осколок!", vip_tkdrop: "🎫 Выпал золотой билет!", bs_hud: "⏱ {s}с • Урон: {d}", bs_res: "Урон: {d}", xz_pick: "Выберите сундук: ещё {n}", xz_done: "Готово! Что было в остальных сундуках 👀", xz_skin: "Legend-скин",
       g_mem: "Память", mem_list_free: "Сегодня 1 раз бесплатно • потом {c} 💎", mem_list_paid: "Бесплатная игра использована • {c} 💎",
@@ -882,7 +899,7 @@
       tu2_t: "Становитесь сильнее", tu2_d: "В разделе Улучшения повышайте силу тапа, энергию и доход в час. Доход в час копится, даже если вы не играете.",
       tu3_t: "Ранги", tu3_d: "Ранг растёт от общей суммы монет: от Новичка до Императора. За каждый новый ранг дают 💎, а начиная с ранга Дон открываются особые скины.",
       tu4_t: "Скины", tu4_d: "У каждого скина своя способность: крит, доход, бонус в мини-играх. В магазине можно взять рамки и значки рядом с именем.",
-      tu5_t: "Игры", tu5_d: "Колесо дня и мини-игры дают монеты, энергию и 💎. В 👑 VIP-зале за 💎 доступны премиум-игры с крупными призами.",
+      tu5_t: "Игры", tu5_d: "Колесо дня и мини-игры дают монеты, энергию и 💎.",
       tu6_t: "Алмазы и друзья", tu6_d: "💎 дают за игры, ранги и друзей. В Улучшения → Обмен можно купить их за ⭐ Stars и обменять на монеты. Вводите промокод в Заданиях и приглашайте друзей за награды!",
       imp_t: "Вы — Император!", imp_d: "Поздравляем! Вы достигли высшего ранга Don Coin. Это удаётся очень немногим.", imp_gifts: "Ваши подарки", imp_skin: "🌌 Открыт скин Императора", imp_btn: "Отлично! 🎉",
     },
@@ -937,7 +954,7 @@
       sho_hud: "⏱ {s}s • Score: {p}", sho_res: "Score: {p}", sl_res: "Result: {r}",
       vip_tk: "🎫 Golden Ticket", vip_tk_d: "Drops in VIP games and cannot be bought. Needed for ticket-only games.", vip_tk_n: "Ticket guarantee: {a}/{c} • Shard guarantee: {b}/{d}", vip_tk_h: "🎫 Ticket games",
       vg_boss: "Boss Fight", vg_boss_d: "20 seconds: tap the boss fast and hit the 💥 weak spots! The more damage, the bigger the reward.",
-      vg_xz: "Golden Treasure", vg_xz_d: "Open 3 of 12 chests: big coins, lots of shards and, rarely, a Legend skin! Your chests are saved if you leave.",
+      vg_wheel: "Golden Wheel", vg_wheel_d: "Spin the wheel: coins, 🧩 shard, 🚀 turbo or 🎫 ticket. Top prize ×40!", vg_card: "Lucky Card", vg_card_d: "Pick one of 3 face-down cards: coins, a 🧩 shard or a 🎫 ticket. Top prize ×12!", vg_egg: "Egg", vg_egg_d: "Tap the egg 3 times to crack it: a frame, badge, skin or coins. Odds are shown below.", vg_egg2: "Golden Egg", vg_egg2_d: "Rare prizes: Legend and Mythic skins, a premium skin, Fire and Rainbow frames. Odds below.", vw_res: "Landed: {r}", vc_pick: "Pick a card 👆", eg_tap: "Tap the egg: {n} more", eg_res: "From the egg: {r}", eg_dup: "You already had “{r}”, converted to coins", eg_odds: "Odds", eg_dec: "Frame/badge", eg_epic: "Epic skin", eg_leg: "Legend skin", eg_myth: "Mythic skin", eg_prem: "Premium skin", eg_coin: "Coins/shards", vg_xz: "Golden Treasure", vg_xz_d: "Open 3 of 12 chests: big coins, lots of shards and, rarely, a Legend skin! Your chests are saved if you leave.",
       vip_start_t: "▶ Start ({c} 🎫)", vip_again_t: "🔁 Again ({c} 🎫)", cf_tk: "Spend {p} 🎫 on “{name}”?", vip_notk: "Not enough tickets 🎫",
       vip_pity: "🧩 Guarantee: +1 shard!", vip_tkdrop: "🎫 Golden Ticket dropped!", bs_hud: "⏱ {s}s • Damage: {d}", bs_res: "Damage: {d}", xz_pick: "Pick a chest: {n} left", xz_done: "Done! Here is what the other chests held 👀", xz_skin: "Legend skin",
       g_mem: "Memory", mem_list_free: "1 free play today • then {c} 💎", mem_list_paid: "Free play used today • {c} 💎",
@@ -990,7 +1007,7 @@
       tu2_t: "Get stronger", tu2_d: "In Upgrades, boost tap power, energy and hourly income. Hourly income keeps building even when you're away.",
       tu3_t: "Ranks", tu3_d: "Your rank grows with total coins collected: from Beginner to Emperor. Every new rank gives 💎, and from Don onward special skins unlock.",
       tu4_t: "Skins", tu4_d: "Every skin has its own ability: crits, income, mini-game bonuses. In the shop you can also get frames and badges next to your name.",
-      tu5_t: "Games", tu5_d: "The daily wheel and mini-games give coins, energy and 💎. In the 👑 VIP hall you play premium games with 💎 and win big.",
+      tu5_t: "Games", tu5_d: "The daily wheel and mini-games give coins, energy and 💎.",
       tu6_t: "Gems and friends", tu6_d: "You earn 💎 from games, ranks and friends. In Upgrades → Exchange you can buy them with ⭐ Stars or swap for coins. Enter promo codes in Tasks and invite friends for rewards!",
       imp_t: "You are the Emperor!", imp_d: "Congratulations! You reached the highest rank in Don Coin. Very few players ever do.", imp_gifts: "Your gifts", imp_skin: "🌌 Emperor skin unlocked", imp_btn: "Awesome! 🎉",
     }
@@ -1135,7 +1152,17 @@
     if (tg && tg.showConfirm && tg.isVersionAtLeast && tg.isVersionAtLeast("6.2")) {
       try { tg.showConfirm(msg, ok => { if (ok) yes(); }); return; } catch (e) {}
     }
-    if (window.confirm(msg)) yes();
+    // Telegramdan tashqarida (yoki eski versiyada) o'zimizning oyna
+    const L = { uz: ["Ha", "Yo'q"], ru: ["Да", "Нет"], en: ["Yes", "No"] }[lang] || ["Ha", "Yo'q"];
+    const ov = document.createElement("div");
+    ov.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:24px";
+    const bx = document.createElement("div");
+    bx.style.cssText = "background:#2a1d08;border:3px solid #f5b82e;border-radius:20px;padding:20px;max-width:340px;width:100%;text-align:center;color:#ffe9a0;font-weight:700";
+    const tx = document.createElement("div"); tx.textContent = msg; tx.style.marginBottom = "16px";
+    const row = document.createElement("div"); row.style.cssText = "display:flex;gap:10px";
+    const mk = (label, ok) => { const b = document.createElement("button"); b.className = "btn" + (ok ? "" : " ghost"); b.style.flex = "1"; b.textContent = label;
+      b.onclick = () => { ov.remove(); if (ok) yes(); }; return b; };
+    row.append(mk(L[0], true), mk(L[1], false)); bx.append(tx, row); ov.append(bx); document.body.appendChild(ov);
   }
   const confirmBuy = (msg, yes) => { if (S.confirm === false) yes(); else ask(msg, yes); };
   // Kunlik yig'ilgan tanga ham hisoblanadi (sarflash uni kamaytirmaydi)
@@ -1399,7 +1426,7 @@
     if (!serverOn()) return;
     const b0 = { c: S.coins, t: S.total, g: S.gems, d: S.dayGain || 0 };   // yuklanish paytida bosilgan tangalarni yo'qotmaslik uchun
     const r = await api("/api/load");
-    $("verTxt").textContent = "Don Coin • v18 (10.11) • " + (r && r.ok ? "☁️ server ✓" : "☁️ server ✗");
+    $("verTxt").textContent = "Don Coin • v20 (16.11) • " + (r && r.ok ? "☁️ server ✓" : "☁️ server ✗");
     if (!r) { setTimeout(loadRemote, 8000); return; }   // tarmoq sekin: qayta urinamiz
     if (!r.ok || !r.s || typeof r.s !== "object") return;
     if (Number(r.s.total) > S.total + 1) {                    // serverdagi nusxa oldinroq ketgan: tiklaymiz
@@ -1926,7 +1953,7 @@
   const vipBase = () => unit() * 150;                               // yutuq birligi (daraja bilan o'sadi)
   const TK_P = 0.07, TK_P_GOOD = 0.12, TK_PITY = 15, SH_PITY = 5;   // chipta ehtimoli, kafolatlar
   const VIPG = [
-    { id: "crash", ico: "🚀", fee: 5 }, { id: "run", ico: "🏃", fee: 5 }, { id: "react", ico: "⚡", fee: 5 }, { id: "shoot", ico: "🎯", fee: 5 }, { id: "slot", ico: "🎰", fee: 5 },
+    { id: "wheel", ico: "🎡", fee: 5 }, { id: "card", ico: "🃏", fee: 2 }, { id: "egg", ico: "🥚", fee: 8 }, { id: "egg2", ico: "🥇", fee: 25 },
     { id: "boss", ico: "👹", fee: 1, cur: "t" }, { id: "xz", ico: "🏺", fee: 2, cur: "t" },
   ];
   const XZ = [
@@ -1964,6 +1991,9 @@
       if (left.length) { const k = left[Math.floor(rnd() * left.length)]; S.owned.push(k.id); unlocked.push(k.id); got.push("🎁 " + k.ico + " " + skinName(k.id)); }
       else { const c = Math.round(vipBase() * 50 * mg()); payBal(c); got.push("+" + fmt(c) + " 🪙"); }
     }
+    if (res.sk) { if (!S.owned.includes(res.sk)) S.owned.push(res.sk); unlocked.push(res.sk); }
+    if (res.dc) { if (!S.decor.o.includes(res.dc)) S.decor.o.push(res.dc); const d = DECOR.find(x => x.id === res.dc); got.push("🎁 " + (d.ico || "🖼️") + " " + t("dn_" + res.dc)); }
+    if (res.tk) { S.tickets += res.tk; got.push("🎫 +" + res.tk); }
     const tb = res.turbo != null ? res.turbo : (res.mult >= 10 ? 1 : 0);
     if (tb) { S.turboLeft += tb; got.push("🚀 +" + tb); }
     return { got, unlocked };
@@ -1997,9 +2027,10 @@
   function vipOpen(id) {
     if (VG && VG.clean) VG.clean();
     VG = { id, run: false, clean: null, keep: id === "xz" };
-    $("vipTitle").textContent = VIPG.find(x => x.id === id).ico + " " + t("vg_" + id); $("vipInfo").textContent = t("vg_" + id + "_d");
+    $("vipTitle").textContent = VIPG.find(x => x.id === id).ico + " " + t("vg_" + id); $("vipInfo").textContent = t("vg_" + id + "_d") + (id === "egg" || id === "egg2" ? "\n" + t("eg_odds") + ": " + eggOdds(eggPool(id === "egg2")) : "");
     $("vipStage").innerHTML = ""; $("vipRes").textContent = "";
     $("gamesList").style.display = "none"; $("vipView").style.display = "block";
+    if (["wheel", "card", "egg", "egg2"].includes(id)) { if (id === "egg") VIPIMPL.egg($("vipStage"), null, false, true); else VIPIMPL[id]($("vipStage"), null, true); }   // boshlashdan oldin ko'rinish
     if (id === "xz" && S.xz) { VG.run = true; VG.clean = VIPIMPL.xz($("vipStage"), vipDone, true); }   // yarim qolgan xazinani davom ettirish
     vipBtnRender(true);
   }
@@ -2027,115 +2058,32 @@
       else if (++S.shPity >= SH_PITY) { S.shPity = 0; const x = vipApply({ mult: 0, shards: 1, turbo: 0 }); ap.got.push(...x.got); ap.unlocked.push(...x.unlocked); extra.push(t("vip_pity")); }
       if (++S.tkPity >= TK_PITY || rnd() < (res.mult >= 3 ? TK_P_GOOD : TK_P)) { S.tickets++; S.tkPity = 0; extra.push(t("vip_tkdrop")); }
     }
-    const lines = [res.note || "", ap.got.length ? t("vip_win") + " " + ap.got.join("  ") : t("vip_none"), ...extra];
+    const lines = [res.note || "", ap.got.length ? t("vip_win") + " " + ap.got.join("  ") : (ap.unlocked.length ? "" : t("vip_none")), ...extra];
     ap.unlocked.forEach(id => lines.push(t("vip_unlock", { name: skinName(id) })));
     $("vipRes").textContent = lines.filter(Boolean).join("\n");
     haptic(ap.unlocked.length || res.mult >= 10 || extra.length ? "heavy" : "medium"); save(); render(); renderVipList(); vipBtnRender();
   }
   const tier = (v, arr, last) => { for (const a of arr) if (v >= a[0]) return a; return last; };   // [chegara, koeffitsient, parcha]
 
+  function eggPool(gold) {
+    const pool = gold
+    ? [...["f_fire", "f_rainbow", "b_dragon", "b_rainbow"].map((id, k) => ({ c: "dec", id, w: [7, 7, 6, 6][k] })),
+       ...LEG.map(k => ({ c: "leg", id: k.id, w: 28 / LEG.length })),
+       ...["liberty", "peace", "trex", "moai"].map(id => ({ c: "myth", id, w: 4 })),
+       ...["unicorn", "phoenix", "robot"].map((id, k) => ({ c: "prem", id, w: [3, 3, 2][k] })),
+       { c: "coin", m: 20, w: 12 }, { c: "coin", m: 60, w: 2 }, { c: "coin", m: .3, sh: 4, w: 6 }]
+    : [...["f_gold", "b_star", "b_rocket", "f_ice", "b_trophy"].map((id, k) => ({ c: "dec", id, w: [8, 10, 8, 5, 5][k] })),
+       ...["rooster", "eagle", "parrot", "croc", "shark", "flamingo"].map(id => ({ c: "epic", id, w: 4 })),
+       ...LEG.map(k => ({ c: "leg", id: k.id, w: 10 / LEG.length })),
+       { c: "coin", m: 3, w: 14 }, { c: "coin", m: 8, w: 4 }, { c: "coin", m: .3, sh: 2, w: 6 }];
+    return pool;
+  }
+  function eggOdds(pool) {
+    const tot = pool.reduce((a, x) => a + x.w, 0), cats = {};
+    pool.forEach(x => cats[x.c] = (cats[x.c] || 0) + x.w);
+    return Object.keys(cats).map(k => t("eg_" + k) + " " + (cats[k] * 100 / tot).toFixed(cats[k] * 100 / tot < 10 ? 1 : 0) + "%").join(" • ");
+  }
   const VIPIMPL = {
-    // 🚀 Raketa: portlashdan oldin "Olish"
-    crash(el, done) {
-      const cp = Math.min(50, Math.max(1, Math.floor(94 / (1 - rnd())) / 100));
-      el.innerHTML = `<div class="cr-sky" id="crS"><div class="cr-m" id="crM">×1.00</div><div class="cr-rocket" id="crR">🚀</div></div><button class="btn" id="crB" style="width:100%;margin-top:10px;padding:14px;font-size:16px"></button>`;
-      const sky = el.querySelector("#crS"), M = el.querySelector("#crM"), R = el.querySelector("#crR"), B = el.querySelector("#crB");
-      const t0 = performance.now(); let raf = 0, over = false, cur = 1, to = 0;
-      const show = m => { M.textContent = "×" + m.toFixed(2); B.textContent = t("cr_take", { m: m.toFixed(2) }); const p = Math.min(1, Math.log(m) / Math.log(25)); R.style.left = (10 + p * 62) + "%"; R.style.bottom = (6 + p * 56) + "%"; };
-      show(1);
-      const loop = () => {
-        if (over) return;
-        const m = Math.exp(0.15 * (performance.now() - t0) / 1000);
-        if (m >= cp) { over = true; cur = cp; show(cp); sky.classList.add("boom"); R.textContent = "💥"; B.disabled = true; haptic("heavy");
-          to = setTimeout(() => done({ mult: 0.1, shards: 0, note: t("cr_boom", { m: cp.toFixed(2) }) }), 900); return; }
-        cur = m; show(m); raf = requestAnimationFrame(loop);
-      };
-      raf = requestAnimationFrame(loop);
-      B.onclick = () => {
-        if (over) return; over = true; cancelAnimationFrame(raf);
-        const m = Math.floor(cur * 100) / 100; haptic("medium");
-        done({ mult: m, shards: m >= 25 ? 8 : m >= 10 ? 4 : m >= 5 ? 2 : m >= 2 ? 1 : 0, note: t("cr_cash", { m: m.toFixed(2) }) });
-      };
-      return () => { over = true; cancelAnimationFrame(raf); clearTimeout(to); };
-    },
-    // 🏃 Cheksiz yugurish
-    run(el, done) {
-      const W = Math.max(280, el.clientWidth || 340), H = 200, G = 160;
-      el.innerHTML = `<div class="box-info" id="rnT"></div><canvas class="vcv" width="${W}" height="${H}"></canvas>`;
-      const cv = el.querySelector("canvas"), cx = cv.getContext("2d"), tp = el.querySelector("#rnT"), ico = (SKINS.find(k => k.id === S.skin) || SKINS[0]).ico;
-      let y = 0, vy = 0, dist = 0, tm = 0, last = performance.now(), nextObs = 450, obs = [], raf = 0, over = false, to = 0;
-      tp.textContent = t("run_tap");
-      cv.onpointerdown = e => { e.preventDefault(); if (!over && y === 0) { vy = 560; haptic("light"); } };
-      const loop = now => {
-        if (over) return;
-        const dt = Math.min(0.05, (now - last) / 1000); last = now; tm += dt;
-        const sp = 260 + Math.min(280, tm * 4); dist += sp * dt;
-        if (y > 0 || vy > 0) { y += vy * dt; vy -= 1900 * dt; if (y <= 0) { y = 0; vy = 0; } }
-        if (dist >= nextObs) { obs.push({ x: W + 20, w: 22, h: 30 + Math.floor(Math.random() * 22) }); nextObs = dist + sp * 0.75 + 120 + Math.random() * 260; }
-        obs.forEach(o => o.x -= sp * dt); obs = obs.filter(o => o.x > -40);
-        const px = 44, pw = 22, ph = 28;
-        for (const o of obs) if (px + pw > o.x + 4 && px < o.x + o.w - 4 && y < o.h - 6) over = true;
-        const pts = Math.floor(dist / 12);
-        const gr = cx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#241a52"); gr.addColorStop(1, "#4a2a7a"); cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
-        cx.fillStyle = "#2a1d08"; cx.fillRect(0, G, W, H - G); cx.fillStyle = "#f5b82e"; cx.fillRect(0, G, W, 3);
-        cx.textBaseline = "alphabetic";
-        cx.font = "30px sans-serif"; cx.fillText(over ? "💥" : ico, px - 4, G - y - 1);
-        obs.forEach(o => { cx.font = o.h + 6 + "px sans-serif"; cx.fillText("🌵", o.x - 4, G + 2); });
-        tp.textContent = t("run_m", { m: pts });
-        if (over) { haptic("heavy"); tp.textContent = t("run_over", { m: pts });
-          const a = tier(pts, [[3000, 10, 6], [2000, 6, 4], [1000, 2.5, 2], [500, 1, 1], [200, 0.5, 0]], [0, 0.2, 0]);
-          to = setTimeout(() => done({ mult: a[1], shards: a[2], note: t("run_over", { m: pts }) }), 800); return; }
-        raf = requestAnimationFrame(loop);
-      };
-      raf = requestAnimationFrame(now => { last = now; loop(now); });
-      return () => { over = true; cancelAnimationFrame(raf); clearTimeout(to); };
-    },
-    // ⚡ Tezkor bosish
-    react(el, done) {
-      el.innerHTML = `<div class="box-info" id="reT"></div><div class="re-box" id="reB"></div>`;
-      const box = el.querySelector("#reB"), tp = el.querySelector("#reT");
-      let round = 0, times = [], state = "idle", t0 = 0, timer = 0, dead = false;
-      const fin = () => {
-        const avg = Math.round(times.reduce((a, b) => a + b, 0) / times.length);
-        const a = tier(-avg, [[-230, 10, 4], [-270, 6, 2], [-320, 3, 1], [-380, 1.5, 0], [-500, 0.6, 0]], [0, 0.3, 0]);
-        done({ mult: a[1], shards: a[2], note: t("re_avg", { ms: avg }) });
-      };
-      const next = () => {
-        if (dead) return; if (round >= 5) { fin(); return; }
-        round++; state = "wait"; box.className = "re-box wait"; box.textContent = t("re_wait"); tp.textContent = t("re_round", { n: round });
-        timer = setTimeout(() => { state = "go"; t0 = performance.now(); box.className = "re-box go"; box.textContent = t("re_go"); }, 1000 + Math.random() * 2200);
-      };
-      box.onpointerdown = e => {
-        e.preventDefault();
-        if (state === "wait") { clearTimeout(timer); state = "gap"; times.push(600); box.className = "re-box"; box.textContent = t("re_early"); haptic("heavy"); timer = setTimeout(next, 900); }
-        else if (state === "go") { const ms = Math.round(performance.now() - t0); state = "gap"; times.push(ms); box.className = "re-box"; box.textContent = t("re_ms", { ms }); haptic("medium"); timer = setTimeout(next, 800); }
-      };
-      next();
-      return () => { dead = true; clearTimeout(timer); };
-    },
-    // 🎯 Nishon otish
-    shoot(el, done) {
-      el.innerHTML = `<div class="mem-hud" id="shH"></div><div class="sh-arena" id="shA"></div>`;
-      const A = el.querySelector("#shA"), H = el.querySelector("#shH");
-      let left = 30, pts = 0, dead = false, sp = 0, tk = 0, to = 0;
-      const hud = () => { H.textContent = t("sho_hud", { s: Math.max(0, Math.ceil(left)), p: pts }); };
-      const spawn = () => {
-        if (dead) return;
-        const r = Math.random(), type = r < 0.12 ? "g" : r < 0.32 ? "b" : "t", b = document.createElement("button");
-        b.className = "tg"; b.textContent = type === "g" ? "⭐" : type === "b" ? "💣" : "🎯";
-        b.style.left = Math.floor(Math.random() * Math.max(1, A.clientWidth - 56)) + "px"; b.style.top = Math.floor(Math.random() * Math.max(1, A.clientHeight - 56)) + "px";
-        const born = performance.now();
-        b.onpointerdown = e => { e.preventDefault(); if (!b.parentNode || dead) return; const age = (performance.now() - born) / 1000;
-          pts = Math.max(0, pts + (type === "g" ? 30 : type === "b" ? -20 : age < 0.5 ? 15 : 10)); b.remove(); haptic(type === "b" ? "heavy" : "light"); hud(); };
-        A.appendChild(b); setTimeout(() => b.remove(), type === "g" ? 900 : 1200);
-        sp = setTimeout(spawn, 520 + Math.random() * 300);
-      };
-      hud(); spawn();
-      tk = setInterval(() => { left -= 0.1; hud(); if (left <= 0) { dead = true; clearInterval(tk); clearTimeout(sp); A.innerHTML = "";
-        const a = tier(pts, [[380, 8, 4], [300, 5, 2], [220, 2.5, 1], [130, 1.2, 0], [60, 0.6, 0]], [0, 0.25, 0]);
-        to = setTimeout(() => done({ mult: a[1], shards: a[2], note: t("sho_res", { p: pts }) }), 300); } }, 100);
-      return () => { dead = true; clearInterval(tk); clearTimeout(sp); clearTimeout(to); };
-    },
     // 👹 Boss jangi (chipta bilan)
     boss(el, done) {
       const BS = ["👹", "🐲", "🦖", "👾"];
@@ -2199,25 +2147,64 @@
       draw();
       return () => {};
     },
-    // 🎰 Slot (yutuq: tanga va skin parchasi, 💎 yutuq yo'q)
-    slot(el, done) {
-      const SLOT = [ { s: "🍒", w: 30 }, { s: "🍋", w: 25 }, { s: "🔔", w: 18 }, { s: "⭐", w: 10 }, { s: "7️⃣", w: 5 }, { s: "🧩", w: 12 } ];
-      const TRIPLE = { "🍒": 3, "🍋": 5, "🔔": 10, "⭐": 25, "7️⃣": 60 };
-      const fin = [0, 1, 2].map(() => boxDraw(SLOT).s);
-      el.innerHTML = `<div class="slot-row"><div class="reel">❔</div><div class="reel">❔</div><div class="reel">❔</div></div>`;
-      const reels = [...el.querySelectorAll(".reel")], iv = [], tos = [];
-      reels.forEach((r, i) => {
-        iv[i] = setInterval(() => { r.textContent = SLOT[Math.floor(Math.random() * SLOT.length)].s; }, 70);
-        tos.push(setTimeout(() => { clearInterval(iv[i]); r.textContent = fin[i]; haptic("medium"); }, 900 + i * 500));
-      });
-      tos.push(setTimeout(() => {
-        const cnt = {}; fin.forEach(x => cnt[x] = (cnt[x] || 0) + 1);
-        const nz = cnt["🧩"] || 0; let mult = nz === 3 ? 5 : 0, shards = nz === 1 ? 1 : nz === 2 ? 3 : nz === 3 ? 8 : 0;
-        for (const k in cnt) { if (k === "🧩") continue; if (cnt[k] === 3) mult = TRIPLE[k]; else if (cnt[k] === 2) mult = k === "🍒" ? 0.8 : 0.6; }
-        done({ mult, shards, note: t("sl_res", { r: fin.join(" ") }) });
-      }, 900 + 2 * 500 + 600));
-      return () => { iv.forEach(clearInterval); tos.forEach(clearTimeout); };
+    // 🎡 Oltin g'ildirak
+    wheel(el, done, preview) {
+      const SEG = [{ l: "×0.8", m: .8, w: 24 }, { l: "×1.6", m: 1.6, w: 22 }, { l: "×3", m: 3, w: 16 }, { l: "🧩", m: .5, sh: 1, w: 14 },
+                   { l: "🚀", m: .5, tb: 1, w: 9 }, { l: "🎫", m: .5, tk: 1, w: 7 }, { l: "×8", m: 8, w: 6 }, { l: "×40", m: 40, w: 2 }];
+      const pick = boxDraw(SEG), i = SEG.indexOf(pick), n = SEG.length, a = 360 / n;
+      el.innerHTML = `<div class="vw-wrap"><div class="vw-ptr">▼</div><div class="vw" id="vwW"></div></div>`;
+      const W = el.querySelector("#vwW");
+      W.style.background = `conic-gradient(${SEG.map((s, k) => `${k % 2 ? "#5a3f0e" : "#3a2a0a"} ${k * a}deg ${(k + 1) * a}deg`).join(",")})`;
+      SEG.forEach((s, k) => { const d = document.createElement("div"); d.className = "vw-l"; d.style.transform = `rotate(${k * a + a / 2}deg) translateY(-92px)`; d.textContent = s.l; W.appendChild(d); });
+      if (preview) return null;
+      const jit = (rnd() - 0.5) * a * 0.6, to = [];
+      void W.offsetWidth;
+      W.style.transition = "transform 3.6s cubic-bezier(.12,.7,.1,1)"; W.style.transform = `rotate(${360 * 5 - (i * a + a / 2) + jit}deg)`;
+      to.push(setTimeout(() => done({ mult: pick.m, shards: pick.sh || 0, turbo: pick.tb || 0, tk: pick.tk || 0, note: t("vw_res", { r: pick.l }) }), 3900));
+      return () => to.forEach(clearTimeout);
     },
+    // 🃏 Omad kartasi
+    card(el, done, preview) {
+      const P = [{ l: "×0.3", m: .3, w: 26 }, { l: "×0.8", m: .8, w: 24 }, { l: "×1.5", m: 1.5, w: 20 }, { l: "×3", m: 3, w: 12 },
+                 { l: "🧩", m: .3, sh: 1, w: 10 }, { l: "🎫", m: .3, tk: 1, w: 6 }, { l: "×12", m: 12, w: 2 }];
+      el.innerHTML = `<div class="vc-row">${[0, 1, 2].map(i => `<button class="vc"><span>🃏</span></button>`).join("")}</div><div class="box-info">${t("vc_pick")}</div>`;
+      if (preview) return null;
+      const cards = [...el.querySelectorAll(".vc")], tos = []; let used = false;
+      cards.forEach(c => c.onclick = () => {
+        if (used) return; used = true; const pick = boxDraw(P);
+        c.classList.add("on"); c.innerHTML = `<span>${pick.l}</span>`; haptic("medium");
+        cards.forEach(o => { if (o !== c) tos.push(setTimeout(() => { o.innerHTML = `<span>${boxDraw(P).l}</span>`; o.classList.add("dim"); }, 600)); });
+        tos.push(setTimeout(() => done({ mult: pick.m, shards: pick.sh || 0, turbo: 0, tk: pick.tk || 0, note: t("vw_res", { r: pick.l }) }), 1400));
+      });
+      return () => tos.forEach(clearTimeout);
+    },
+    // 🥚 Tuxum (oddiy va oltin)
+    egg(el, done, gold, preview) {
+      const pool = eggPool(gold), odds = eggOdds(pool);
+      const pick = boxDraw(pool), dupM = gold ? 15 : 4;
+      let ico = "🪙", name = "", res = { mult: 0, shards: 0, turbo: 0 };
+      if (pick.c === "coin") { res.mult = pick.m; res.shards = pick.sh || 0; ico = pick.sh ? "🧩" : "💰"; name = pick.sh ? "🧩 ×" + pick.sh : "×" + pick.m; res.note = t("eg_res", { r: name }); }
+      else if (pick.c === "dec") {
+        const d = DECOR.find(x => x.id === pick.id); ico = d.ico || "🖼️"; name = t("dn_" + pick.id);
+        if (S.decor.o.includes(pick.id)) { res.mult = dupM; res.note = t("eg_dup", { r: name }); } else { res.dc = pick.id; res.note = t("eg_res", { r: name }); }
+      } else {
+        const k = SKINS.find(x => x.id === pick.id); ico = k.ico; name = skinName(pick.id);
+        if (S.owned.includes(pick.id)) { res.mult = dupM; res.note = t("eg_dup", { r: name }); } else { res.sk = pick.id; res.note = t("eg_res", { r: name }); }
+      }
+      el.innerHTML = `<div class="eg" id="egE">🥚</div><div class="box-info" id="egT">${t("eg_tap", { n: 3 })}</div><div class="eg-odds">${t("eg_odds")}: ${odds}</div>`;
+      if (preview) { el.querySelector("#egT").textContent = ""; return null; }
+      const E = el.querySelector("#egE"), T = el.querySelector("#egT"), tos = []; let n = 0, over = false;
+      E.onclick = () => {
+        if (over) return; n++; haptic("medium");
+        E.classList.remove("shake"); void E.offsetWidth; E.classList.add("shake", "c" + n);
+        if (n < 3) { T.textContent = t("eg_tap", { n: 3 - n }); return; }
+        over = true; T.textContent = "";
+        tos.push(setTimeout(() => { E.classList.remove("shake"); E.textContent = ico; E.classList.add("hatch"); haptic("heavy"); }, 450));
+        tos.push(setTimeout(() => done(res), 1700));
+      };
+      return () => tos.forEach(clearTimeout);
+    },
+    egg2(el, done, preview) { return VIPIMPL.egg(el, done, true, preview); },
   };
 
   // ---------- Mini-o'yin: Tanga tutish ----------
@@ -2241,7 +2228,7 @@
       $("catchInfo").textContent = (left > 0 ? t("c_rate", { n: catchRate() }) : t("next_in", untilMidnight())) + rec;
     }
   }
-  function renderGames() { renderSpin(); renderCatch(); renderBoxList(); renderMemList(); renderScrList(); renderVipList(); }
+  function renderGames() { renderSpin(); renderCatch(); renderBoxList(); renderMemList(); renderScrList(); }
 
   // --- yordamchi chizish funksiyalari ---
   function rr(ctx, x, y, w, h, r) {
