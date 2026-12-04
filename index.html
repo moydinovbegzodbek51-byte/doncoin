@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Don Coin</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <style>
   :root {
     --bg: #0f0c06;
@@ -549,6 +550,11 @@
       </div>
       <button class="btn" id="questBtn"></button>
     </div>
+    <div class="card">
+      <div class="ico">📺</div>
+      <div class="info"><div class="name" data-i18n="ad_t"></div><div class="desc" id="adDesc"></div></div>
+      <button class="btn" id="adBtn"></button>
+    </div>
     <h3 data-i18n="fr_title"></h3>
     <div class="box">
       <div><b data-i18n="fr_h"></b></div>
@@ -649,6 +655,8 @@
   const WORKER_URL   = "https://doncoin.moydinovbegzodbek51.workers.dev";
   // Reyting uchun Firebase Realtime Database manzili (bo'sh qoldirsangiz, reyting o'chiq turadi).
   const FIREBASE_URL = "https://doncoin0-default-rtdb.firebaseio.com";
+  // AdsGram: partner.adsgram.ai dan olingan Reward Block ID ni qo'shtirnoq ichiga yozing
+  const ADSGRAM_BLOCK_ID = "63537";
   // ========================
 
   const tg = window.Telegram && window.Telegram.WebApp;
@@ -671,7 +679,7 @@
                 spinDay: "", spinPending: -1, dayKey: "", dayGain: 0, dayClaimed: false,
                 lang: "", vib: true, snd: true, seen: false, catchDay: "", catchLeft: 3, catchBest: 0,
                 gems: 0, x2Until: 0, extraSpins: 0, boxDay: "", box: null, memDay: "", scrDay: "", scr: null, shards: {}, tickets: 0, tkPity: 0, shPity: 0, xz: null, confirm: true, taps: 0, since: 0,
-                decor: { o: [], f: "", b: "" }, offLv: 0, rankPaid: 0, skins10: false, turboV2: true, refTotal: 0 };
+                adDay: "", adCount: 0, decor: { o: [], f: "", b: "" }, offLv: 0, rankPaid: 0, skins10: false, turboV2: true, refTotal: 0 };
   let S, saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
   S = Object.assign({}, def, saved);
@@ -774,6 +782,7 @@
       u_title: "⬆️ Yaxshilash", u_lvl: "{n}-daraja", u_next: "Keyingi: {d}",
       up_tap: "Tap kuchi", up_ener: "Energiya limiti", up_reg: "Tiklanish tezligi", up_mine: "Passiv daromad",
       up_tap_d: "Har tap: +{n}", up_ener_d: "Maks: {n}", up_reg_d: "Sekundiga: +{n}", up_mine_d: "Soatiga: +{n}",
+      ad_t: "Reklama ko'ring", ad_d: "Bugun: {n}/{m}", ad_go: "Ko'rish", ad_no: "Reklama hozir mavjud emas yoki oxirigacha ko'rilmadi", ad_off: "Reklama hali ulanmagan",
       tk_title: "📋 Vazifalar", promo_t: "Promo-kod", promo_d: "Kodni kiriting va sovg'a oling", promo_ph: "KOD", promo_btn: "Kiritish", promo_ok: "🎁 Promo-kod qabul qilindi! {r}", promo_bad: "Bunday promo-kod topilmadi", promo_used: "Siz bu koddan allaqachon foydalangansiz", promo_over: "Bu kodning limiti tugagan", promo_exp: "Kod muddati tugagan", promo_wait: "Juda ko'p urinish. 10 daqiqadan keyin urinib ko'ring", promo_err: "Server bilan aloqa yo'q, keyinroq urinib ko'ring", promo_empty: "Kodni yozing", daily: "Kunlik bonus", daily_get: "Olish",
       daily_ready: "+{n} tanga • ketma-ket: {s} kun", daily_toast: "+{n} 🪙 bonus!",
       chan: "Kanalga obuna bo'ling", chan_d: "+5 000 tanga (bir marta)", chan_go: "Boshlash", chan_chk: "Tekshirish", chan_no: "Obuna topilmadi. Avval kanalga obuna bo'ling", chan_err: "Tekshirib bo'lmadi, birozdan keyin urinib ko'ring", chan_done: "Bajarildi ✓",
@@ -882,6 +891,7 @@
       u_title: "⬆️ Улучшения", u_lvl: "ур. {n}", u_next: "Далее: {d}",
       up_tap: "Сила тапа", up_ener: "Лимит энергии", up_reg: "Скорость восстановления", up_mine: "Пассивный доход",
       up_tap_d: "За тап: +{n}", up_ener_d: "Макс: {n}", up_reg_d: "В секунду: +{n}", up_mine_d: "В час: +{n}",
+      ad_t: "Посмотрите рекламу", ad_d: "Сегодня: {n}/{m}", ad_go: "Смотреть", ad_no: "Реклама недоступна или не досмотрена", ad_off: "Реклама ещё не подключена",
       tk_title: "📋 Задания", promo_t: "Промокод", promo_d: "Введите код и получите подарок", promo_ph: "КОД", promo_btn: "Ввести", promo_ok: "🎁 Промокод принят! {r}", promo_bad: "Промокод не найден", promo_used: "Вы уже использовали этот код", promo_over: "Лимит кода исчерпан", promo_exp: "Срок кода истёк", promo_wait: "Слишком много попыток. Попробуйте через 10 минут", promo_err: "Нет связи с сервером, попробуйте позже", promo_empty: "Введите код", daily: "Ежедневный бонус", daily_get: "Забрать",
       daily_ready: "+{n} монет • подряд: {s} дн.", daily_toast: "+{n} 🪙 бонус!",
       chan: "Подпишитесь на канал", chan_d: "+5 000 монет (один раз)", chan_go: "Начать", chan_chk: "Проверить", chan_no: "Подписка не найдена. Сначала подпишитесь на канал", chan_err: "Не удалось проверить, попробуйте позже", chan_done: "Выполнено ✓",
@@ -990,6 +1000,7 @@
       u_title: "⬆️ Upgrades", u_lvl: "Lv {n}", u_next: "Next: {d}",
       up_tap: "Tap power", up_ener: "Energy limit", up_reg: "Recharge speed", up_mine: "Passive income",
       up_tap_d: "Per tap: +{n}", up_ener_d: "Max: {n}", up_reg_d: "Per second: +{n}", up_mine_d: "Per hour: +{n}",
+      ad_t: "Watch an ad", ad_d: "Today: {n}/{m}", ad_go: "Watch", ad_no: "Ad unavailable or not watched to the end", ad_off: "Ads are not connected yet",
       tk_title: "📋 Tasks", promo_t: "Promo code", promo_d: "Enter a code and get a gift", promo_ph: "CODE", promo_btn: "Redeem", promo_ok: "🎁 Promo code accepted! {r}", promo_bad: "Promo code not found", promo_used: "You already used this code", promo_over: "This code has reached its limit", promo_exp: "This code has expired", promo_wait: "Too many attempts. Try again in 10 minutes", promo_err: "No connection to the server, try later", promo_empty: "Enter a code", daily: "Daily bonus", daily_get: "Claim",
       daily_ready: "+{n} coins • streak: {s} days", daily_toast: "+{n} 🪙 bonus!",
       chan: "Subscribe to the channel", chan_d: "+5 000 coins (one time)", chan_go: "Start", chan_chk: "Check", chan_no: "Subscription not found. Subscribe to the channel first", chan_err: "Could not check, try again later", chan_done: "Done ✓",
@@ -1362,6 +1373,29 @@
     if (S.dayGain < QUEST_GOAL || S.dayClaimed) return;
     S.dayClaimed = true; S.coins += QUEST_REWARD; S.total += QUEST_REWARD;   // mukofot sanagichga qo'shilmaydi
     haptic("heavy"); save(); render(); renderQuest(); toast(t("quest_toast", { n: fmt(QUEST_REWARD) }));
+  };
+
+  // ---------- AdsGram reklama ----------
+  const AD_REWARD = 5000, AD_LIMIT = 10;
+  let adCtl = null, adBusy = false;
+  function adRefresh() { if (S.adDay !== today()) { S.adDay = today(); S.adCount = 0; } }
+  function renderAd() {
+    adRefresh();
+    $("adDesc").textContent = "+" + fmt(AD_REWARD) + " 🪙 • " + t("ad_d", { n: S.adCount, m: AD_LIMIT });
+    $("adBtn").textContent = t("ad_go");
+    $("adBtn").disabled = adBusy || S.adCount >= AD_LIMIT;
+  }
+  $("adBtn").onclick = async () => {
+    adRefresh();
+    if (adBusy || S.adCount >= AD_LIMIT) return;
+    if (!ADSGRAM_BLOCK_ID || !window.Adsgram) { toast(t("ad_off")); return; }
+    adBusy = true; renderAd();
+    try {
+      if (!adCtl) adCtl = window.Adsgram.init({ blockId: ADSGRAM_BLOCK_ID });
+      await adCtl.show();   // faqat oxirigacha ko'rilsa davom etadi
+      adRefresh(); S.adCount++; addCoins(AD_REWARD); haptic("heavy"); save(); render(); toast("+" + fmt(AD_REWARD) + " 🪙");
+    } catch (e) { toast(t("ad_no")); }
+    adBusy = false; renderAd();
   };
 
   // ---------- Kanal ----------
@@ -2674,7 +2708,7 @@
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
-    render(); renderUpgrades(); renderSkins(); renderDaily(); renderQuest(); renderChan(); renderRef(); renderGames(); renderSettings(); renderTut(); renderShop(); renderBox();
+    render(); renderUpgrades(); renderSkins(); renderDaily(); renderQuest(); renderChan(); renderAd(); renderRef(); renderGames(); renderSettings(); renderTut(); renderShop(); renderBox();
     if (wheelBuilt) buildWheel();
     if ($("p-rank").classList.contains("active")) loadBoard();
     if (!CG) { $("catchRes").textContent = ""; }
@@ -2700,7 +2734,7 @@
     document.querySelectorAll(".page").forEach(x => x.classList.toggle("active", x.id === p));
     if (p === "p-up") { renderUpgrades(); renderShop(); }
     if (p === "p-skin") renderSkins();
-    if (p === "p-task") { renderDaily(); renderQuest(); renderRef(); claimRefs(); }
+    if (p === "p-task") { renderDaily(); renderQuest(); renderAd(); renderRef(); claimRefs(); }
     if (p === "p-rank") loadBoard();
     if (p === "p-games") renderGames();
     if (p === "p-set") renderSettings();
