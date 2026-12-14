@@ -109,6 +109,24 @@
   .skin.r-epic { border-color: rgba(197,140,255,.45); } .skin.r-legend { border-color: rgba(255,176,74,.5); }
   .skin.r-mythic { border-color: rgba(255,107,107,.55); } .skin.r-premium { border-color: rgba(127,240,255,.6); box-shadow: 0 0 14px rgba(127,240,255,.15); }
   .skin.on { border-color: var(--gold) !important; box-shadow: 0 0 20px rgba(245,184,46,.3); }
+
+  /* ---- Skin yaxshilash va 5-daraja effekti ---- */
+  .skin .lvl { font-size: 11px; color: #ffd84a; margin: 8px 0 6px; line-height: 1.35; letter-spacing: 1px; }
+  .skin .btn.up { margin-top: 0; }
+  .skin .lvmax { font-size: 12px; font-weight: 800; color: #ffd84a; margin-top: 2px; }
+  @keyframes lv5spin { to { transform: rotate(360deg); } }
+  @keyframes lv5glow { 0%,100% { filter: drop-shadow(0 0 6px rgba(255,216,74,.7)); } 50% { filter: drop-shadow(0 0 16px rgba(255,236,140,1)); } }
+  .skin .orb.lv5, .coin.lv5 { position: relative; }
+  .skin .orb.lv5::before, .coin.lv5::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; padding: 4px; pointer-events: none; z-index: 3;
+    background: conic-gradient(#ffd84a, #fff7c2, #ffb300, #fff7c2, #ffd84a, #ffb300, #fff7c2, #ffd84a);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: lv5spin 3.2s linear infinite; }
+  .skin .orb.fx.lv5::before { inset: 0; }
+  .skin.lv5 .orb { filter: drop-shadow(0 0 8px rgba(255,216,74,.85)); }
+  .coin.lv5 { animation: lv5glow 2.4s ease-in-out infinite; }
+  .coin.lv5.turbo { animation: pulse .35s ease-in-out infinite; }
+  .skin.lv5 { border-color: #ffd84a !important; box-shadow: 0 0 20px rgba(255,216,74,.35); }
+  .skin.lv5 .nm { color: #ffd84a; }
   .skin .ab { font-size: 11px; color: #7ff0ff; margin: -4px 2px 8px; line-height: 1.3; }
   .btn.gem { background: linear-gradient(135deg, #b8f8ff, #3fd8e8); color: #032a30; }
   .btn.gem:disabled { background: #1c3a40; color: #5d8a92; }
@@ -560,14 +578,11 @@
       <div class="info"><div class="name" data-i18n="chan"></div><div class="desc" data-i18n="chan_d"></div></div>
       <button class="btn" id="chanBtn"></button>
     </div>
-    <div class="card">
-      <div class="ico">🪙</div>
-      <div class="info">
-        <div class="name" data-i18n="quest"></div>
-        <div class="desc" id="questDesc"></div>
-        <div class="bar" style="height:6px;margin-top:6px"><i id="questBar" style="width:0"></i></div>
-      </div>
-      <button class="btn" id="questBtn"></button>
+    <div class="card" style="display:block">
+      <div class="name" data-i18n="quest"></div>
+      <div class="desc" id="questDesc"></div>
+      <div class="bar" style="height:8px;margin:8px 0 10px"><i id="questBar" style="width:0"></i></div>
+      <div id="questTiers" style="display:flex;gap:6px"></div>
     </div>
     <h3 data-i18n="fr_title"></h3>
     <div class="box">
@@ -644,7 +659,7 @@
       <div class="info"><div class="name" data-i18n="set_reset"></div><div class="desc" data-i18n="set_reset_d"></div></div>
       <button class="btn danger" id="resetBtn" data-i18n="set_reset_btn"></button>
     </div>
-    <div class="muted" style="text-align:center;margin-top:6px" id="verTxt">Don Coin • v24 (13.12)</div>
+    <div class="muted" style="text-align:center;margin-top:6px" id="verTxt">Don Coin • v25.2 (14.12)</div>
   </section>
 
   <nav>
@@ -827,7 +842,7 @@
       tk_title: "📋 Vazifalar", promo_t: "Promo-kod", promo_d: "Kodni kiriting va sovg'a oling", promo_ph: "KOD", promo_btn: "Kiritish", promo_ok: "🎁 Promo-kod qabul qilindi! {r}", promo_bad: "Bunday promo-kod topilmadi", promo_used: "Siz bu koddan allaqachon foydalangansiz", promo_over: "Bu kodning limiti tugagan", promo_exp: "Kod muddati tugagan", promo_wait: "Juda ko'p urinish. 10 daqiqadan keyin urinib ko'ring", promo_err: "Server bilan aloqa yo'q, keyinroq urinib ko'ring", promo_empty: "Kodni yozing", daily: "Kunlik bonus", daily_get: "Olish",
       daily_ready: "+{n} tanga • ketma-ket: {s} kun", daily_toast: "+{n} 🪙 bonus!",
       chan: "Kanalga obuna bo'ling", chan_d: "+5 000 tanga (bir marta)", chan_go: "Boshlash", chan_chk: "Tekshirish", chan_no: "Obuna topilmadi. Avval kanalga obuna bo'ling", chan_err: "Tekshirib bo'lmadi, birozdan keyin urinib ko'ring", chan_done: "Bajarildi ✓",
-      quest: "Bugun 10 000 tanga yig'ing", quest_done: "Bugun bajarildi ✓ Ertaga yana!", quest_got: "Olindi ✓", quest_toast: "🎉 Vazifa bajarildi: +{n} 🪙",
+      quest: "Kunlik vazifa: tanga yig'ing", quest_toast_g: "🎉 Vazifa bajarildi: +{n} 💎", s_abup: "qobiliyat +{n}%", s_up: "⬆️ {n}-daraja • {p} 💎", s_max: "MAX ⭐ eng yuqori daraja", cf_up: "«{name}» ni {n}-darajaga ko'tarish {p} 💎 turadi. Davom etamizmi?", up_ok: "⭐ {name}: {n}-daraja!", quest_done: "Bugun bajarildi ✓ Ertaga yana!", quest_got: "Olindi ✓", quest_toast: "🎉 Vazifa bajarildi: +{n} 🪙",
       fr_title: "👥 Do'stlar", fr_h: "Do'st taklif qiling", fr_d: "Do'stingiz havolangiz orqali botga kirsa: 1-do'st uchun +5 000 🪙, keyingi har bir do'st uchun +1 💎.", fr_cnt: "Taklif qilinganlar: {n}", fr_got: "Do'st mukofoti: {r}",
       fr_share: "Ulashish", fr_copy: "Nusxalash", copied: "Nusxalandi", copy_fail: "Havolani qo'lda nusxalang",
       share_text: "Don Coin o'yinida tanga yig'ing! 🦆🪙",
@@ -937,7 +952,7 @@
       tk_title: "📋 Задания", promo_t: "Промокод", promo_d: "Введите код и получите подарок", promo_ph: "КОД", promo_btn: "Ввести", promo_ok: "🎁 Промокод принят! {r}", promo_bad: "Промокод не найден", promo_used: "Вы уже использовали этот код", promo_over: "Лимит кода исчерпан", promo_exp: "Срок кода истёк", promo_wait: "Слишком много попыток. Попробуйте через 10 минут", promo_err: "Нет связи с сервером, попробуйте позже", promo_empty: "Введите код", daily: "Ежедневный бонус", daily_get: "Забрать",
       daily_ready: "+{n} монет • подряд: {s} дн.", daily_toast: "+{n} 🪙 бонус!",
       chan: "Подпишитесь на канал", chan_d: "+5 000 монет (один раз)", chan_go: "Начать", chan_chk: "Проверить", chan_no: "Подписка не найдена. Сначала подпишитесь на канал", chan_err: "Не удалось проверить, попробуйте позже", chan_done: "Выполнено ✓",
-      quest: "Соберите сегодня 10 000 монет", quest_done: "Сегодня выполнено ✓ Приходите завтра!", quest_got: "Получено ✓", quest_toast: "🎉 Задание выполнено: +{n} 🪙",
+      quest: "Ежедневное задание: собирайте монеты", quest_toast_g: "🎉 Задание выполнено: +{n} 💎", s_abup: "способность +{n}%", s_up: "⬆️ Ур. {n} • {p} 💎", s_max: "MAX ⭐ высший уровень", cf_up: "Повысить «{name}» до {n} уровня за {p} 💎?", up_ok: "⭐ {name}: уровень {n}!", quest_done: "Сегодня выполнено ✓ Приходите завтра!", quest_got: "Получено ✓", quest_toast: "🎉 Задание выполнено: +{n} 🪙",
       fr_title: "👥 Друзья", fr_h: "Пригласите друга", fr_d: "Когда друг заходит в бота по вашей ссылке: за 1-го друга +5 000 🪙, за каждого следующего +1 💎.", fr_cnt: "Приглашено: {n}", fr_got: "Награда за друга: {r}",
       fr_share: "Поделиться", fr_copy: "Копировать", copied: "Скопировано", copy_fail: "Скопируйте ссылку вручную",
       share_text: "Собирай монеты в игре Don Coin! 🦆🪙",
@@ -1047,7 +1062,7 @@
       tk_title: "📋 Tasks", promo_t: "Promo code", promo_d: "Enter a code and get a gift", promo_ph: "CODE", promo_btn: "Redeem", promo_ok: "🎁 Promo code accepted! {r}", promo_bad: "Promo code not found", promo_used: "You already used this code", promo_over: "This code has reached its limit", promo_exp: "This code has expired", promo_wait: "Too many attempts. Try again in 10 minutes", promo_err: "No connection to the server, try later", promo_empty: "Enter a code", daily: "Daily bonus", daily_get: "Claim",
       daily_ready: "+{n} coins • streak: {s} days", daily_toast: "+{n} 🪙 bonus!",
       chan: "Subscribe to the channel", chan_d: "+5 000 coins (one time)", chan_go: "Start", chan_chk: "Check", chan_no: "Subscription not found. Subscribe to the channel first", chan_err: "Could not check, try again later", chan_done: "Done ✓",
-      quest: "Collect 10 000 coins today", quest_done: "Done for today ✓ See you tomorrow!", quest_got: "Claimed ✓", quest_toast: "🎉 Task complete: +{n} 🪙",
+      quest: "Daily task: collect coins", quest_toast_g: "🎉 Task complete: +{n} 💎", s_abup: "ability +{n}%", s_up: "⬆️ Level {n} • {p} 💎", s_max: "MAX ⭐ top level", cf_up: "Upgrade “{name}” to level {n} for {p} 💎?", up_ok: "⭐ {name}: level {n}!", quest_done: "Done for today ✓ See you tomorrow!", quest_got: "Claimed ✓", quest_toast: "🎉 Task complete: +{n} 🪙",
       fr_title: "👥 Friends", fr_h: "Invite a friend", fr_d: "When a friend joins the bot via your link: +5 000 🪙 for the 1st friend, +1 💎 for each next one.", fr_cnt: "Invited: {n}", fr_got: "Friend reward: {r}",
       fr_share: "Share", fr_copy: "Copy", copied: "Copied", copy_fail: "Copy the link manually",
       share_text: "Collect coins in Don Coin! 🦆🪙",
@@ -1155,9 +1170,27 @@
   ];
 
   const skinOf = id => SKINS.find(s => s.id === id) || SKINS[0];
-  const ab = () => skinOf(S.skin).ab || {};
+  // ---------- Skin yaxshilash (mifik va premium, olmos evaziga, 5 daraja) ----------
+  const UP_COST = [5, 10, 20, 40], UP_MUL = [1, 1.1, 1.2, 1.35, 1.5], UP_MAX = 5;
+  const canUp = k => k.rar === "mythic" || k.rar === "premium";
+  const skLv = id => canUp(skinOf(id)) ? Math.min(UP_MAX, Math.max(1, (S.sl && S.sl[id]) || 1)) : 1;
+  const skBonus = k => Math.round(k.bonus * UP_MUL[skLv(k.id) - 1]);
+  const abMul = L => 1 + (L - 1) / 4;   // qobiliyat 5-darajada ikki barobar kuchli
+  function skinAb(id) {
+    const k = skinOf(id), a = k.ab || {}, L = skLv(id);
+    if (k.rar !== "premium" || L === 1) return a;
+    const o = {};
+    for (const key in a) {
+      const v = a[key];
+      if (key === "crit" || key === "mine") o[key] = v * abMul(L);
+      else if (key === "box") o[key] = v + (L >= 5 ? 1 : 0);
+      else o[key] = 1 + (v - 1) * abMul(L);
+    }
+    return o;
+  }
+  const ab = () => skinAb(S.skin);
   const mg = () => ab().mg || 1;   // mini-o'yin tanga ko'paytirgichi
-  const perTap  = () => 1 + S.lv.tap + skinOf(S.skin).bonus;
+  const perTap  = () => 1 + S.lv.tap + skBonus(skinOf(S.skin));
   const maxEn   = () => 500 + S.lv.ener * 100;
   const regen   = () => (1 + S.lv.reg * 0.5) * (ab().regen || 1);
   const perHour = () => S.lv.mine * 100 + (ab().mine || 0);
@@ -1225,8 +1258,8 @@
   }
   const confirmBuy = (msg, yes) => { if (S.confirm === false) yes(); else ask(msg, yes); };
   // Kunlik yig'ilgan tanga ham hisoblanadi (sarflash uni kamaytirmaydi)
-  function dayRefresh() { if (S.dayKey !== today()) { S.dayKey = today(); S.dayGain = 0; S.dayClaimed = false; } }
-  function addCoins(n) { dayRefresh(); S.coins += n; S.total += n; S.dayGain += n; }
+  function dayRefresh() { if (S.dayKey !== today()) { S.dayKey = today(); S.dayGain = 0; S.dayClaimed = false; S.qClaim = []; } }
+  function addCoins(n, nq) { dayRefresh(); S.coins += n; S.total += n; if (!nq) S.dayGain += n; }   // nq=1: kunlik vazifaga hisoblanmaydi
 
   // Turbo har kuni yangilanadi
   function turboRefresh() { if (S.turboDay !== today()) { S.turboDay = today(); S.turboLeft = Math.max(S.turboLeft, 1); } }
@@ -1250,7 +1283,7 @@
   function applySkin() {
     const k = skinOf(S.skin), r = document.documentElement.style;
     r.setProperty("--c1", k.c[0]); r.setProperty("--c2", k.c[1]); r.setProperty("--c3", k.c[2]); r.setProperty("--glow", k.glow);
-    $("coin").innerHTML = skinHtml(k); $("coin").classList.toggle("art", !!(k.art || k.img));
+    $("coin").innerHTML = skinHtml(k); $("coin").classList.toggle("art", !!(k.art || k.img)); $("coin").classList.toggle("lv5", skLv(k.id) >= UP_MAX);
   }
 
   // 💎 mukofotlar: daraja, skinlar
@@ -1323,15 +1356,17 @@
       list.forEach(k => {
         const owned = S.owned.includes(k.id), on = S.skin === k.id, nm = t("skin_" + k.id), gem = k.cur === "g", rk = k.rar === "rank";
         const bal = gem ? S.gems : S.coins;
-        const d = document.createElement("div"); d.className = "skin r-" + r + (on ? " on" : "") + (rk && !owned ? " locked" : "");
+        const lv = skLv(k.id), up = owned && canUp(k), d = document.createElement("div"); d.className = "skin r-" + r + (lv >= UP_MAX ? " lv5" : "") + (on ? " on" : "") + (rk && !owned ? " locked" : "");
         const label = on ? t("s_worn") : owned ? t("s_wear") : rk ? "🔒 " + rankName(k.rk) : `${fmt(k.price)} ${gem ? "💎" : "🪙"}`;
-        d.innerHTML = `<div class="orb${k.fx ? " fx" : ""}${(k.art || k.img) ? " art" : ""}" style="--gl:${k.glow};background:radial-gradient(circle at 35% 28%,${k.c[0]},${k.c[1]} 58%,${k.c[2]})">${skinHtml(k)}</div>
+        d.innerHTML = `<div class="orb${k.fx ? " fx" : ""}${(k.art || k.img) ? " art" : ""}${lv >= UP_MAX ? " lv5" : ""}" style="--gl:${k.glow};background:radial-gradient(circle at 35% 28%,${k.c[0]},${k.c[1]} 58%,${k.c[2]})">${skinHtml(k)}</div>
           <div class="nm">${nm}</div>
-          <div class="bn">${k.bonus ? t("s_bonus", { n: k.bonus }) : t("s_start")}</div>
+          <div class="bn">${k.bonus ? t("s_bonus", { n: skBonus(k) }) : t("s_start")}</div>
           ${k.until ? `<div class="lim">${t("s_limited")}</div>` : ""}
           ${rk && !owned ? `<div class="rq">${t("rk_need", { n: fmt(RANKS[k.rk].at) })}</div>` : ""}
           ${k.ab ? `<div class="ab">${t("sab_" + k.id)}</div>` : ""}
-          <button class="btn ${gem && !owned ? "gem" : ""}" ${on || (!owned && (rk || bal < k.price)) ? "disabled" : ""}>${label}</button>`;
+          <button class="btn ${gem && !owned ? "gem" : ""}" ${on || (!owned && (rk || bal < k.price)) ? "disabled" : ""}>${label}</button>
+          ${up ? `<div class="lvl">${"⭐".repeat(lv)}${"☆".repeat(UP_MAX - lv)}${k.ab && lv > 1 ? `<br>${t("s_abup", { n: Math.round((abMul(lv) - 1) * 100) })}` : ""}</div>
+          ${lv < UP_MAX ? `<button class="btn gem up" ${S.gems < UP_COST[lv - 1] ? "disabled" : ""}>${t("s_up", { n: lv + 1, p: UP_COST[lv - 1] })}</button>` : `<div class="lvmax">${t("s_max")}</div>`}` : ""}`;
         const doIt = () => {
           if (!owned) {
             if (gem ? S.gems < k.price : S.coins < k.price) return;
@@ -1344,6 +1379,17 @@
           if (owned) { doIt(); return; }
           if (bal < k.price) return;
           confirmBuy(t("cf_skin", { name: nm, p: `${fmt(k.price)} ${gem ? "💎" : "🪙"}` }), doIt);
+        };
+        const ub = d.querySelector("button.up");
+        if (ub) ub.onclick = () => {
+          const L = skLv(k.id), cost = UP_COST[L - 1];
+          if (L >= UP_MAX) return;
+          if (S.gems < cost) { toast(t("sh_no")); return; }
+          confirmBuy(t("cf_up", { name: nm, n: L + 1, p: cost }), () => {
+            if (S.gems < cost || skLv(k.id) !== L) return;
+            S.gems -= cost; S.sl = S.sl || {}; S.sl[k.id] = L + 1;
+            haptic("heavy"); applySkin(); save(); render(); renderSkins(); toast(t("up_ok", { name: nm, n: L + 1 }));
+          });
         };
         grid.appendChild(d);
       });
@@ -1409,22 +1455,36 @@
     haptic("heavy"); save(); render(); renderDaily(); toast(t("daily_toast", { n: fmt(g) }));
   };
 
-  // ---------- Kunlik vazifa: 5 000 tanga yig'ish ----------
-  const QUEST_GOAL = 10000, QUEST_REWARD = 1000;
-  function renderQuest() {
-    dayRefresh();
-    const g = Math.min(S.dayGain, QUEST_GOAL), done = S.dayGain >= QUEST_GOAL;
-    $("questBar").style.width = (g / QUEST_GOAL * 100) + "%";
-    $("questDesc").textContent = S.dayClaimed ? t("quest_done") : `${fmt(g)} / ${fmt(QUEST_GOAL)} 🪙`;
-    $("questBtn").disabled = !done || S.dayClaimed;
-    $("questBtn").textContent = S.dayClaimed ? t("quest_got") : `+${fmt(QUEST_REWARD)} 🪙`;
+  // ---------- Kunlik vazifa: 3 pog'onali shkala ----------
+  const QUEST_T = [{ g: 10000, c: 1000, d: 0 }, { g: 100000, c: 10000, d: 0 }, { g: 1000000, c: 0, d: 1 }];
+  function questProg() {   // shkala 3 teng bo'lakka bo'lingan
+    const v = S.dayGain; let acc = 0;
+    for (let i = 0; i < 3; i++) { const lo = i ? QUEST_T[i - 1].g : 0, hi = QUEST_T[i].g; if (v >= hi) acc += 1; else { acc += Math.max(0, v - lo) / (hi - lo); break; } }
+    return acc / 3;
   }
-  $("questBtn").onclick = () => {
-    dayRefresh();
-    if (S.dayGain < QUEST_GOAL || S.dayClaimed) return;
-    S.dayClaimed = true; S.coins += QUEST_REWARD; S.total += QUEST_REWARD;   // mukofot sanagichga qo'shilmaydi
-    haptic("heavy"); save(); render(); renderQuest(); toast(t("quest_toast", { n: fmt(QUEST_REWARD) }));
-  };
+  function renderQuest() {
+    dayRefresh(); S.qClaim = S.qClaim || [];
+    if (S.dayClaimed && !S.qClaim.includes(0)) S.qClaim.push(0);   // eski kunlik vazifa
+    $("questBar").style.width = (questProg() * 100) + "%";
+    $("questDesc").textContent = `${fmt(S.dayGain)} 🪙`;
+    const box = $("questTiers"); box.innerHTML = "";
+    QUEST_T.forEach((q, i) => {
+      const done = S.dayGain >= q.g, got = S.qClaim.includes(i);
+      const c = document.createElement("div"); c.style.cssText = "flex:1;min-width:0;text-align:center;font-size:12px";
+      const rw = (q.c ? `+${fmt(q.c)} 🪙` : "") + (q.d ? `+${q.d} 💎` : "");
+      c.innerHTML = `<div style="margin-bottom:4px;color:var(--muted)">${fmt(q.g)} 🪙</div><button class="btn ${q.d && !got ? "gem" : ""}" style="width:100%;padding:7px 2px;font-size:12px" ${!done || got ? "disabled" : ""}>${got ? t("quest_got") : rw}</button>`;
+      c.querySelector("button").onclick = () => {
+        dayRefresh(); S.qClaim = S.qClaim || [];
+        if (S.dayGain < q.g || S.qClaim.includes(i)) return;
+        S.qClaim.push(i);
+        if (q.c) { S.coins += q.c; S.total += q.c; }   // mukofot sanagichga qo'shilmaydi
+        if (q.d) S.gems += q.d;
+        haptic("heavy"); save(); render(); renderQuest();
+        toast(q.d ? t("quest_toast_g", { n: q.d }) : t("quest_toast", { n: fmt(q.c) }));
+      };
+      box.appendChild(c);
+    });
+  }
 
   // ---------- AdsGram reklama ----------
   const AD_REWARD = 2000, AD_LIMIT = 10, AD_DAY_MIN = 3, AD_STREAK_DAYS = 7, AD_STREAK_GEMS = 1;
@@ -1583,7 +1643,7 @@
     if (!serverOn()) return;
     const b0 = { c: S.coins, t: S.total, g: S.gems, d: S.dayGain || 0 };   // yuklanish paytida bosilgan tangalarni yo'qotmaslik uchun
     const r = await api("/api/load");
-    $("verTxt").textContent = "Don Coin • v24 (13.12) • " + (r && r.ok ? "☁️ server ✓" : "☁️ server ✗");
+    $("verTxt").textContent = "Don Coin • v25.2 (14.12) • " + (r && r.ok ? "☁️ server ✓" : "☁️ server ✗");
     if (!r) { setTimeout(loadRemote, 8000); return; }   // tarmoq sekin: qayta urinamiz
     if (!r.ok || !r.s || typeof r.s !== "object") return;
     if (Number(r.s.total) > S.total + 1) {                    // serverdagi nusxa oldinroq ketgan: tiklaymiz
