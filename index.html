@@ -2,9 +2,11 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#0b0803">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Don Coin</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>(function(){try{var m=localStorage.getItem("doncoin_theme");if(m!=="light"&&m!=="tg")m="dark";var r=m;if(m==="tg"){var w=window.Telegram&&window.Telegram.WebApp;r=(w&&w.colorScheme)||(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}document.documentElement.setAttribute("data-theme",r==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <style>
   :root {
@@ -391,6 +393,179 @@
   .eg.hatch { animation: impPop .6s both; filter: drop-shadow(0 0 22px #ffd35a); }
   .eg-odds { font-size: 12px; text-align: center; color: var(--muted, #b9a77a); margin-top: 8px; line-height: 1.5; }
   @keyframes egShake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-14deg) scale(1.05); } 45% { transform: rotate(12deg) scale(1.08); } 70% { transform: rotate(-8deg); } }
+
+  /* ===== Silliqlash qatlami (ranglar o'zgarmagan) ===== */
+  :root { --r-md: 18px; --r-lg: 22px; --ease: cubic-bezier(.22,.8,.3,1); --spring: cubic-bezier(.3,1.5,.5,1);
+    --safe-b: max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)); }
+  html, body { font-family: ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { font-weight: 600; }
+  @supports (height: 100dvh) { html, body, #app { height: 100dvh; } }
+  button { font-family: inherit; }
+  button:focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; border-radius: 12px; }
+
+  /* Raqamlar tekis turadi, sakramaydi */
+  .balance, .score, .pos, .pf-grid b, .catch-hud, .gr-hp, .energy-text, .rate, .prog-t, .float, .dmg, .cr-m, .spin-res { font-variant-numeric: tabular-nums; }
+
+  /* Tepa qism */
+  .top { padding: 14px 16px 6px; }
+  .balance { font-size: clamp(40px, 12.5vw, 52px); letter-spacing: 0; margin-top: 8px;
+    text-shadow: 0 3px 0 #3a2204, 0 0 28px var(--glow); }
+  .rate { font-weight: 700; }
+  .rankchip, .gempill, .pf-rank { box-shadow: inset 0 1px 0 rgba(255,226,140,.22); font-weight: 800; }
+  .setbtn { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-width: 2px;
+    box-shadow: 0 3px 0 #120c03, inset 0 1px 0 rgba(255,226,140,.25);
+    transition: transform .15s var(--spring), box-shadow .15s var(--ease); }
+  .setbtn:active { transform: translateY(2px) scale(.94); box-shadow: 0 1px 0 #120c03; }
+
+  /* Sahifa almashinuvi */
+  .page { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; padding-bottom: 18px; }
+  .page::-webkit-scrollbar { display: none; }
+  .page.active { animation: pgIn .26s var(--ease); }
+  @keyframes pgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Tanga: orqasida yumshoq nur (skin rangiga moslashadi) */
+  .stage::before { content: ""; position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; pointer-events: none;
+    border-radius: 50%; background: radial-gradient(closest-side, var(--glow), rgba(0,0,0,0));
+    transform: translate(-50%, -50%); animation: halo 4s ease-in-out infinite; }
+  @keyframes halo { 0%,100% { opacity: .42; transform: translate(-50%,-50%) scale(1); } 50% { opacity: .68; transform: translate(-50%,-50%) scale(1.07); } }
+  .float { font-size: 30px; font-weight: 900; text-shadow: 0 2px 0 #3a2204, 0 0 14px var(--glow);
+    animation-timing-function: cubic-bezier(.2,.7,.3,1); }
+
+  /* Turbo tugma va energiya */
+  .turbo-btn { border: 3px solid #4a2300; border-radius: 18px; padding: 10px 16px; font-weight: 900;
+    box-shadow: 0 4px 0 #4a2300, 0 8px 18px rgba(255,122,26,.3); text-shadow: 0 1px 0 rgba(255,255,255,.45);
+    transition: transform .1s var(--ease), box-shadow .1s var(--ease); }
+  .turbo-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #4a2300; }
+  .turbo-btn:disabled { border-color: #1a140a; box-shadow: 0 3px 0 #120c03; }
+  .bar { border-radius: 999px; background: rgba(0,0,0,.38); box-shadow: inset 0 2px 4px rgba(0,0,0,.5), 0 1px 0 rgba(255,226,140,.12); }
+  .bar > i { border-radius: 999px; transition: width .22s var(--ease); box-shadow: inset 0 2px 0 rgba(255,255,255,.35); }
+  .prog .bar { height: 8px; }
+  .energy-text { font-weight: 700; }
+
+  /* Kartalar va sarlavhalar */
+  h2 { font-size: 22px; letter-spacing: -.2px; margin: 10px 0 14px; }
+  h3 { font-size: 15px; font-weight: 800; margin: 18px 0 8px; }
+  .card, .box { border-width: 2px !important; border-radius: var(--r-lg);
+    box-shadow: 0 4px 0 #120c03, 0 12px 22px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,226,140,.3), inset 0 0 0 1px rgba(245,184,46,.18); }
+  .card { padding: 14px 16px; gap: 14px; margin-bottom: 12px; }
+  .box { padding: 16px; margin-bottom: 12px; }
+  .card .name { font-weight: 800; font-size: 15px; }
+  .card .desc, .skin .bn, .muted { font-weight: 600; line-height: 1.4; }
+  .card .desc { margin-top: 3px; }
+
+  /* Tugmalar: bosilganda yumshoq javob */
+  .btn { padding: 11px 16px; border-width: 2px; border-radius: 16px; box-shadow: 0 4px 0 #3a2204;
+    transition: transform .1s var(--ease), box-shadow .1s var(--ease), filter .2s; }
+  .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #3a2204; }
+  .btn.gem { box-shadow: 0 4px 0 #07323a; }
+  .btn.gem:active:not(:disabled) { box-shadow: 0 1px 0 #07323a; }
+  .btn.ghost { box-shadow: 0 3px 0 #3a2204; }
+  .btn:disabled, .btn.gem:disabled, .btn.ghost:disabled { box-shadow: 0 2px 0 #120c03; }
+  .back { transition: transform .15s var(--spring), opacity .2s; }
+  .back:active { transform: translateX(-3px); opacity: .8; }
+  .chip { padding: 9px 15px; font-weight: 800; transition: transform .15s var(--spring), background .25s var(--ease), color .2s, border-color .2s, box-shadow .2s; }
+  .chip:active { transform: scale(.95); }
+  .chip.on { box-shadow: 0 3px 0 #3a2204, 0 6px 14px rgba(245,184,46,.22); }
+
+  /* Skinlar */
+  .grid { gap: 12px; }
+  .skin { padding: 14px 10px 12px; transition: transform .2s var(--spring), box-shadow .25s var(--ease), border-color .25s; }
+  .skin:active { transform: scale(.98); }
+  .skin .nm { font-weight: 800; font-size: 14px; }
+
+  /* Mini-o'yin elementlari */
+  .bx, .mc, .vc, .eg { transition: transform .15s var(--spring), background .25s var(--ease), border-color .25s, box-shadow .25s; }
+  .bx:active:not(:disabled), .mc:active { transform: scale(.94); }
+  .catch-wrap, .scr-wrap, .sh-arena, .bs-arena, .cr-sky, .re-box, .vcv { border-radius: var(--r-lg); box-shadow: 0 4px 0 #120c03, 0 12px 22px rgba(0,0,0,.28); }
+  .gr-box { border-width: 2px; border-radius: var(--r-lg); box-shadow: 0 4px 0 #120c03, 0 12px 22px rgba(0,0,0,.28); }
+  .gr-bar, .sh-bar { border-radius: 999px; }
+  .gr-bar i { border-radius: 999px; }
+  #promoIn { transition: border-color .2s, box-shadow .2s; }
+  #promoIn:focus { box-shadow: 0 0 0 3px rgba(245,184,46,.22); }
+
+  /* Pastki menyu */
+  nav { gap: 4px; padding: 6px 8px calc(6px + var(--safe-b)); }
+  nav button { border-radius: 16px; padding: 8px 0; font-size: 10.5px;
+    transition: color .2s, background .25s var(--ease), box-shadow .25s var(--ease), transform .15s var(--spring); }
+  nav button:active { transform: scale(.92); }
+  nav button.active { background: linear-gradient(180deg, rgba(245,184,46,.22), rgba(245,184,46,.05)); box-shadow: inset 0 0 0 1px rgba(245,184,46,.35); }
+  nav button b { transition: transform .3s var(--spring); }
+  nav button.active b { transform: translateY(-1px) scale(1.2); }
+
+  /* Xabar va yo'riqnoma */
+  .toast { background: rgba(18,12,3,.94); border: 2px solid #5a3f10; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 10px 26px rgba(0,0,0,.5); font-weight: 800; bottom: calc(92px + var(--safe-b));
+    transition: opacity .25s var(--ease), transform .35s var(--spring); }
+  .tut { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .tut-card { animation: pgIn .35s var(--ease); }
+  .dots span { transition: width .3s var(--spring), background .2s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page.active, .tut-card { animation: none; }
+    .stage::before { animation: none; opacity: .5; }
+    * { scroll-behavior: auto !important; }
+  }
+
+  /* ===== Yorug' tema (data-theme="light") ===== */
+  html[data-theme="light"] { color-scheme: light; --bg: #fff3d1; --card: linear-gradient(170deg, #fffdf6, #ffefc6); --line: #d9a940;
+    --text: #3a2204; --muted: #8a6a2a; --gold2: #9a5a00; }
+  html[data-theme="light"], html[data-theme="light"] body { color: #3a2204; }
+  html[data-theme="light"] body { background: radial-gradient(ellipse at 50% 24%, rgba(255,190,50,.5), transparent 58%),
+    radial-gradient(ellipse at 50% 100%, rgba(255,150,30,.3), transparent 62%), #fff3d1 !important; }
+  html[data-theme="light"] body::before { background: radial-gradient(600px 400px at 50% 30%, rgba(255,200,80,.25), transparent 70%); }
+
+  /* Kartalar */
+  html[data-theme="light"] .card, html[data-theme="light"] .box { border-color: #8a5d12 !important;
+    box-shadow: 0 4px 0 #c99a3a, 0 12px 20px rgba(138,93,18,.18), inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(245,184,46,.3); }
+  html[data-theme="light"] .setbtn { box-shadow: 0 3px 0 #c99a3a, inset 0 1px 0 rgba(255,255,255,.8); }
+  html[data-theme="light"] .balance { text-shadow: 0 3px 0 rgba(255,255,255,.75), 0 0 24px var(--glow); }
+  html[data-theme="light"] .float { color: #fff2b0; text-shadow: 0 2px 0 #7a4a00, 0 0 12px var(--glow); }
+  html[data-theme="light"] .pf-grid div { background: rgba(255,255,255,.6); }
+  html[data-theme="light"] .gempill, html[data-theme="light"] .gembox { color: #0b7a8c; }
+  html[data-theme="light"] .bar, html[data-theme="light"] .sh-bar { background: rgba(138,93,18,.16); box-shadow: inset 0 2px 4px rgba(138,93,18,.25); }
+  html[data-theme="light"] .bar > i { background: linear-gradient(90deg, #f5a000, #ffc840); }
+
+  /* Tugmalar */
+  html[data-theme="light"] .chip.on { background: linear-gradient(135deg, #ffdf7a, #f5b82e); color: #2a1d00; }
+  html[data-theme="light"] .btn.ghost { color: #8a5200 !important; border-color: #c48a14; }
+  html[data-theme="light"] .btn.danger { color: #c0392b; border-color: #c0392b; }
+  html[data-theme="light"] .btn:disabled, html[data-theme="light"] .btn.gem:disabled, html[data-theme="light"] .btn.ghost:disabled,
+  html[data-theme="light"] .turbo-btn:disabled { background: linear-gradient(180deg, #eadfb8, #d9c88f); color: #8a7640 !important; border-color: #a89050; box-shadow: 0 2px 0 #a89050; text-shadow: none; }
+
+  /* Pastki menyu */
+  html[data-theme="light"] nav { background: linear-gradient(180deg, #fff7de, #ffe9ab); border-top-color: #e0a21c; box-shadow: 0 -8px 26px rgba(245,184,46,.25); }
+  html[data-theme="light"] nav button.active { color: #9a5a00; text-shadow: none; background: linear-gradient(180deg, rgba(245,184,46,.3), rgba(245,184,46,.08)); box-shadow: inset 0 0 0 1px rgba(201,138,20,.45); }
+
+  /* Skin va daraja yozuvlari */
+  html[data-theme="light"] .rar.epic { color: #7a3fd0; } html[data-theme="light"] .rar.legend { color: #b86a00; }
+  html[data-theme="light"] .rar.mythic, html[data-theme="light"] .rar.event { color: #c0392b; }
+  html[data-theme="light"] .rar.premium { color: #0b7a8c; } html[data-theme="light"] .rar.rank { color: #9a6a00; }
+  html[data-theme="light"] .skin .lvl, html[data-theme="light"] .skin .lvmax, html[data-theme="light"] .skin .rq, html[data-theme="light"] .skin.lv5 .nm { color: #9a6a00; }
+  html[data-theme="light"] .skin .ab { color: #0b7a8c; } html[data-theme="light"] .skin .lim { color: #c0392b; }
+  html[data-theme="light"] #snow span { color: #7fb6d8; text-shadow: 0 0 2px rgba(255,255,255,.9); }
+
+  /* O'yin elementlari (och rangda) */
+  html[data-theme="light"] .bx, html[data-theme="light"] .mc { background: linear-gradient(145deg, #fff6d6, #ffe39a); border-color: #d9a940; color: #9a5a00; }
+  html[data-theme="light"] .bx small { color: #5a3a00; }
+  html[data-theme="light"] .bx.open.t1 { background: linear-gradient(145deg, #ffe9a8, #ffd873); border-color: #c48a14; }
+  html[data-theme="light"] .bx.open.t2 { background: linear-gradient(145deg, #ffe27a, #ffc23a); border-color: #c48a14; box-shadow: 0 0 18px rgba(245,184,46,.6); }
+  html[data-theme="light"] .bx.open.t3 { background: linear-gradient(145deg, #bff6ff, #dccdff); border-color: #3fd8e8; }
+  html[data-theme="light"] .mc.up { background: linear-gradient(145deg, #ffe27a, #ffc23a); border-color: #c48a14; }
+  html[data-theme="light"] .mc.done { background: rgba(63,216,232,.2); border-color: #3fd8e8; }
+  html[data-theme="light"] .vc { background: linear-gradient(160deg, #fff6d6, #ffe39a); color: #9a5a00; }
+  html[data-theme="light"] .vc.on { color: #3a2506; }
+  html[data-theme="light"] .reel { background: linear-gradient(#fff6d6, #ffe39a); }
+  html[data-theme="light"] #promoIn { background: #fffaf0; color: #6a3d00; border-color: #c48a14; }
+  html[data-theme="light"] #promoIn::placeholder { color: #b89a5a; }
+
+  /* Qorong'i maydonlar va oynalar o'z rangida qoladi */
+  html[data-theme="light"] .catch-wrap, html[data-theme="light"] .scr-wrap, html[data-theme="light"] .sh-arena, html[data-theme="light"] .bs-arena,
+  html[data-theme="light"] .cr-sky, html[data-theme="light"] .vcv, html[data-theme="light"] .re-box, html[data-theme="light"] .gr-box,
+  html[data-theme="light"] .tut, html[data-theme="light"] .toast { --text: #fff6dd; --muted: #b8a77a; --gold2: #ffdf7a; color: #fff6dd; }
+  html[data-theme="light"] .catch-wrap, html[data-theme="light"] .scr-wrap, html[data-theme="light"] .sh-arena, html[data-theme="light"] .bs-arena,
+  html[data-theme="light"] .cr-sky, html[data-theme="light"] .vcv, html[data-theme="light"] .gr-box { box-shadow: 0 4px 0 #c99a3a, 0 12px 20px rgba(138,93,18,.2); }
 </style>
 </head>
 <body>
@@ -634,6 +809,15 @@
         <button class="chip" data-lang="en">English</button>
       </div>
     </div>
+    <div class="box">
+      <div><b data-i18n="set_theme"></b></div>
+      <div class="chips tabs" id="themeChips">
+        <button class="chip" data-th="dark" data-i18n="th_dark"></button>
+        <button class="chip" data-th="light" data-i18n="th_light"></button>
+        <button class="chip" data-th="tg" data-i18n="th_tg"></button>
+      </div>
+      <div class="muted" style="margin-top:8px" data-i18n="set_theme_d"></div>
+    </div>
     <div class="card">
       <div class="ico">📳</div>
       <div class="info"><div class="name" data-i18n="set_vib"></div><div class="desc" data-i18n="set_vib_d"></div></div>
@@ -715,7 +899,7 @@
   // ========================
 
   const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#0f0c06"); tg.setBackgroundColor("#0f0c06"); } catch (e) {} }
+  if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#0b0803"); tg.setBackgroundColor("#0b0803"); if (tg.setBottomBarColor) tg.setBottomBarColor("#120c03"); } catch (e) {} }
   const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
   const uid = tgUser ? String(tgUser.id) : "guest";
   const $ = id => document.getElementById(id);
@@ -846,7 +1030,7 @@
       fr_title: "👥 Do'stlar", fr_h: "Do'st taklif qiling", fr_d: "Do'stingiz havolangiz orqali botga kirsa: 1-do'st uchun +5 000 🪙, keyingi har bir do'st uchun +1 💎.", fr_cnt: "Taklif qilinganlar: {n}", fr_got: "Do'st mukofoti: {r}",
       fr_share: "Ulashish", fr_copy: "Nusxalash", copied: "Nusxalandi", copy_fail: "Havolani qo'lda nusxalang",
       share_text: "Don Coin o'yinida tanga yig'ing! 🦆🪙",
-      set_title: "⚙️ Sozlamalar", set_lang: "Til",
+      set_title: "⚙️ Sozlamalar", set_lang: "Til", set_theme: "Tema", th_dark: "🌙 Qorong'i", th_light: "☀️ Yorug'", th_tg: "✈️ Telegram", set_theme_d: "Telegram tanlansa, ilova telefoningizdagi Telegram temasiga moslashadi.",
       set_vib: "Tebranish", set_vib_d: "Tap va yutuqlarda telefon tebranadi", on: "Yoqilgan", off: "O'chirilgan", set_snd: "Ovoz", set_snd_d: "Tap, yutuq va sovg'alarda ovoz chiqadi",
       set_tut: "Yo'riqnoma", set_tut_d: "O'yin qoidalarini qayta ko'ring", set_show: "Ko'rish",
       set_reset: "Ma'lumotlarni tozalash", set_reset_d: "Barcha tanga, skin va yaxshilashlar o'chadi. Qaytarib bo'lmaydi.",
@@ -956,7 +1140,7 @@
       fr_title: "👥 Друзья", fr_h: "Пригласите друга", fr_d: "Когда друг заходит в бота по вашей ссылке: за 1-го друга +5 000 🪙, за каждого следующего +1 💎.", fr_cnt: "Приглашено: {n}", fr_got: "Награда за друга: {r}",
       fr_share: "Поделиться", fr_copy: "Копировать", copied: "Скопировано", copy_fail: "Скопируйте ссылку вручную",
       share_text: "Собирай монеты в игре Don Coin! 🦆🪙",
-      set_title: "⚙️ Настройки", set_lang: "Язык",
+      set_title: "⚙️ Настройки", set_lang: "Язык", set_theme: "Тема", th_dark: "🌙 Тёмная", th_light: "☀️ Светлая", th_tg: "✈️ Telegram", set_theme_d: "Если выбрать Telegram, игра будет следовать теме вашего Telegram.",
       set_vib: "Вибрация", set_vib_d: "Телефон вибрирует при тапах и наградах", on: "Включена", off: "Выключена", set_snd: "Звук", set_snd_d: "Звуки при тапах, победах и наградах",
       set_tut: "Инструкция", set_tut_d: "Посмотреть правила игры ещё раз", set_show: "Смотреть",
       set_reset: "Сброс данных", set_reset_d: "Все монеты, скины и улучшения будут удалены. Это нельзя отменить.",
@@ -1066,7 +1250,7 @@
       fr_title: "👥 Friends", fr_h: "Invite a friend", fr_d: "When a friend joins the bot via your link: +5 000 🪙 for the 1st friend, +1 💎 for each next one.", fr_cnt: "Invited: {n}", fr_got: "Friend reward: {r}",
       fr_share: "Share", fr_copy: "Copy", copied: "Copied", copy_fail: "Copy the link manually",
       share_text: "Collect coins in Don Coin! 🦆🪙",
-      set_title: "⚙️ Settings", set_lang: "Language",
+      set_title: "⚙️ Settings", set_lang: "Language", set_theme: "Theme", th_dark: "🌙 Dark", th_light: "☀️ Light", th_tg: "✈️ Telegram", set_theme_d: "Choose Telegram to follow your Telegram theme.",
       set_vib: "Vibration", set_vib_d: "The phone vibrates on taps and rewards", on: "On", off: "Off", set_snd: "Sound", set_snd_d: "Sounds on taps, wins and rewards",
       set_tut: "Tutorial", set_tut_d: "See the game guide again", set_show: "View",
       set_reset: "Reset data", set_reset_d: "All coins, skins and upgrades will be deleted. This cannot be undone.",
@@ -2945,6 +3129,28 @@
     S.last = Date.now(); save(); if (document.hidden) { pushScore(); pushState(90000); } else { claimRefs(); claimGems(); }
   });
   window.addEventListener("pagehide", () => { save(); pushState(90000); });
+
+
+  // ---------- Tema (qorong'i / yorug' / Telegram) ----------
+  const THEME_KEY = "doncoin_theme";
+  function themeMode() { try { const m = localStorage.getItem(THEME_KEY); return m === "light" || m === "tg" ? m : "dark"; } catch (e) { return "dark"; } }
+  function themeResolved(m) {
+    if (m !== "tg") return m;
+    const sc = (tg && tg.colorScheme) || (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    return sc === "light" ? "light" : "dark";
+  }
+  function applyTheme() {
+    const r = themeResolved(themeMode());
+    document.documentElement.setAttribute("data-theme", r);
+    const bg = r === "light" ? "#fff3d1" : "#0b0803";
+    const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", bg);
+    try { tg.setHeaderColor(bg); tg.setBackgroundColor(bg); if (tg.setBottomBarColor) tg.setBottomBarColor(r === "light" ? "#ffe9ab" : "#120c03"); } catch (e) {}
+    document.querySelectorAll("[data-th]").forEach(b => b.classList.toggle("on", b.dataset.th === themeMode()));
+  }
+  function setTheme(m) { try { localStorage.setItem(THEME_KEY, m); } catch (e) {} applyTheme(); }
+  document.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { setTheme(b.dataset.th); haptic("light"); });
+  try { tg && tg.onEvent && tg.onEvent("themeChanged", applyTheme); } catch (e) {}
+  applyTheme();
 
   applySkin(); applyLang(); pushScore();
   if (!S.seen) showTut();
